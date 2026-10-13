@@ -8,6 +8,8 @@ import pl.edu.vistula.firstrestapispring.product.api.request.ProductRequest;
 import pl.edu.vistula.firstrestapispring.product.api.response.ProductResponse;
 import pl.edu.vistula.firstrestapispring.product.service.ProductService;
 
+import pl.edu.vistula.firstrestapispring.product.api.request.UpdateProductRequest;
+
 @RestController
 @RequestMapping("/api/v1/products")
 public class ProductController {
@@ -28,6 +30,13 @@ public class ProductController {
     @Operation(summary = "Find product by id")
     public ResponseEntity<ProductResponse> find(@PathVariable Long id) {
         ProductResponse productResponse = productService.find(id);
+        return ResponseEntity.status(HttpStatus.OK).body(productResponse);
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Update product")
+    public ResponseEntity<ProductResponse> update(@PathVariable Long id, @RequestBody UpdateProductRequest updateProductRequest) {
+        ProductResponse productResponse = productService.update(id, updateProductRequest);
         return ResponseEntity.status(HttpStatus.OK).body(productResponse);
     }
 }
