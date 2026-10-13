@@ -48,4 +48,11 @@ public class ProductController {
         List<ProductResponse> productResponses = productService.findAll();
         return ResponseEntity.status(HttpStatus.OK).body(productResponses);
     }
+
+    @DeleteMapping
+    @Operation(summary = "Delete item")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        productService.delete(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
 }
