@@ -9,6 +9,10 @@ import pl.edu.vistula.firstrestapispring.product.support.ProductExceptionSupplie
 import pl.edu.vistula.firstrestapispring.product.support.ProductMapper;
 
 import pl.edu.vistula.firstrestapispring.product.api.request.UpdateProductRequest;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 public class ProductService {
     private final ProductRepository productRepository;
@@ -36,5 +40,13 @@ public class ProductService {
         Product product = productRepository.findById(id).orElseThrow(ProductExceptionSupplier.productNotFound(id));
         productRepository.save(productMapper.toProduct(product, updateProductRequest));
         return productMapper.toProductResponse(product);
+    }
+
+    public List<ProductResponse> findAll() {
+        return productRepository
+                .findAll()
+                .stream()
+                .map(productMapper::toProductResponse)
+                .collect(Collectors.toList());
     }
 }
