@@ -10,6 +10,7 @@ import java.util.Optional;
 @Repository
 public class ProductRepository {
     protected final Map<Long, Product> map = new HashMap<>();
+
     protected long counter = 1;
 
     public Product save(Product entity) {
@@ -18,9 +19,14 @@ public class ProductRepository {
     }
 
     private Product setId(Product entity) {
-        entity.setId(counter);
-        map.put(counter, entity);
-        counter++;
+        if (entity.getId() != null) {
+            map.put(entity.getId(), entity);
+        } else {
+            entity.setId(counter);
+            map.put(counter, entity);
+            counter++;
+        }
+
         return entity;
     }
 
